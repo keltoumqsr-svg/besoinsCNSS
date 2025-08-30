@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulaire CNSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: url('IMG-20221111-WA0062.jpg') center/cover no-repeat;
+        background-attachment: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: rgb(228, 232, 235);
+    }
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+    }
+    .form-container {
+        position: relative;
+        z-index: 2;
+        background: rgba(185, 175, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(212, 231, 236, 0.3);
+        width: 100%;
+        max-width: 400px; /* أقصى عرض */
+        animation: fadeIn 1s ease-in-out;
+        box-sizing: border-box;
+    }
+    h1 {
+        text-align: center;
+        font-size: clamp(18px, 4vw, 22px); /* متجاوب */
+        margin-bottom: 20px;
+        background: rgba(255, 255, 255, 0.25);
+        padding: 10px;
+        border-radius: 10px;
+        color: white;
+    }
+    label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: 600;
+        color: rgb(242, 241, 241);
+        font-size: clamp(13px, 3.5vw, 15px);
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+    input:focus {
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        transform: scale(1.02);
+    }
+    button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        background: white;
+        color: #0077b6;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    button:hover {
+        background: #90e0ef;
+        transform: scale(1.05);
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+   /* 📱 Media Queries للموبايل */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+        display: flex;          /* تأكد من أن body يستخدم flex */
+        justify-content: center; /* مركز أفقياً */
+        align-items: center;     /* مركز عمودياً */
+        min-height: 100vh;       /* لتغطية ارتفاع الشاشة بالكامل */
+        flex-direction: column;  /* إذا كان لديك عناصر عمودية */
+    }
+    .form-container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 18px;
+        padding: 8px;
+    }
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+    
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="form-container">
+    <div style="text-align:center;">
+  <img src="cnss-seeklogo.png" alt="logo" style="width:70px;">
+</div>
+    <h1>Proposition de besoins à examiner</h1>
+    <label for="nom">Nom & Prénom</label>
+    <input type="text" id="nom" placeholder="Entrez votre nom complet">
+
+    <label for="matricule">Matricule</label>
+    <input type="text" id="matricule" placeholder="Entrez votre matricule">
+
+    <label for="agence">Agence</label>
+    <input type="text" id="agence" placeholder="Entrez votre agence">
+
+    <button onclick="valider()">OK</button>
+</div>
+
+<script>
+function valider() {
+    let nom = document.getElementById("nom").value.trim();
+    let matricule = document.getElementById("matricule").value.trim();
+    let agence = document.getElementById("agence").value.trim();
+
+    if (nom === "" || matricule === "" || agence === "") {
+        alert("⚠️ Veuillez remplir tous les champs avant de continuer !");
+        return; 
+    }
+
+    let formData = { nom, matricule, agence };
+    localStorage.setItem("formData", JSON.stringify(formData));
+    window.location.href = "besoin.html"; 
+}
+</script>
+
+</body>
+</html>
